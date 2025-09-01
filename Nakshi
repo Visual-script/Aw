@@ -1,0 +1,131 @@
+-- AUTHOR PROTECTION
+local AUTHOR_NAME = "AhmadV99"
+
+if not AUTHOR_NAME or AUTHOR_NAME ~= "AhmadV99" then
+	error("This script has been modified! Author name missing. Stopping execution.")
+end
+
+local player = game.Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = PlayerGui
+
+-- UPPER AUTHOR NAME DISPLAY
+local authorLabel = Instance.new("TextLabel")
+authorLabel.Size = UDim2.new(0.6, 0, 0.15, 0)
+authorLabel.Position = UDim2.new(0.2, 0, 0.05, 0)
+authorLabel.BackgroundTransparency = 1
+authorLabel.Text = "-AhmadV99\n-AhmadV99 -AhmadV99\n-AhmadV99\n-AhmadV99"
+authorLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+authorLabel.Font = Enum.Font.GothamBold
+authorLabel.TextSize = 28
+authorLabel.TextWrapped = true
+authorLabel.Parent = screenGui
+
+-- FUNCTION TO SHOW WARNING/INFO TABS
+local function showTab(text, duration)
+	local box = Instance.new("Frame")
+	box.Size = UDim2.new(0.6, 0, 0.3, 0)
+	box.Position = UDim2.new(0.2, 0, 0.35, 0)
+	box.BackgroundColor3 = Color3.fromRGB(135, 206, 235) -- Sky blue
+	box.BackgroundTransparency = 0.2
+	box.BorderSizePixel = 4
+	box.BorderColor3 = Color3.fromRGB(255, 255, 255)
+	box.Parent = screenGui
+
+	local warningText = Instance.new("TextLabel")
+	warningText.Size = UDim2.new(1, -20, 1, -20)
+	warningText.Position = UDim2.new(0, 10, 0, 10)
+	warningText.BackgroundTransparency = 1
+	warningText.Text = text .. "\n\nAhmadV99 AhmadV99 AhmadV99 AhmadV99 AhmadV99"
+	warningText.TextColor3 = Color3.fromRGB(255, 255, 255)
+	warningText.Font = Enum.Font.GothamBold
+	warningText.TextSize = 28
+	warningText.TextWrapped = true
+	warningText.Parent = box
+
+	task.wait(duration)
+	box:Destroy()
+end
+
+-- LOADING SCREEN FUNCTION
+local function showLoadingScreen()
+	local mainFrame = Instance.new("Frame")
+	mainFrame.Size = UDim2.new(0.6, 0, 0.4, 0)
+	mainFrame.Position = UDim2.new(0.2, 0, 0.3, 0)
+	mainFrame.BackgroundColor3 = Color3.fromRGB(135, 206, 235) -- Sky blue
+	mainFrame.BackgroundTransparency = 0.3
+	mainFrame.BorderSizePixel = 4
+	mainFrame.BorderColor3 = Color3.fromRGB(255, 255, 255)
+	mainFrame.Parent = screenGui
+
+	local gradient = Instance.new("UIGradient")
+	gradient.Color = ColorSequence.new{
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(135, 206, 235)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(100, 180, 235)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(70, 160, 235))
+	}
+	gradient.Rotation = 90
+	gradient.Parent = mainFrame
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, 0, 0.2, 0)
+	title.Position = UDim2.new(0, 0, 0, 0)
+	title.BackgroundTransparency = 1
+	title.Text = "Speed X Hub"
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 36
+	title.TextColor3 = Color3.fromRGB(255, 255, 255)
+	title.Parent = mainFrame
+
+	local loadingText = Instance.new("TextLabel")
+	loadingText.Size = UDim2.new(1, 0, 0.25, 0)
+	loadingText.Position = UDim2.new(0, 0, 0.25, 0)
+	loadingText.BackgroundTransparency = 1
+	loadingText.Text = "Loading... 0%"
+	loadingText.Font = Enum.Font.GothamSemibold
+	loadingText.TextSize = 26
+	loadingText.TextColor3 = Color3.fromRGB(255, 255, 255)
+	loadingText.Parent = mainFrame
+
+	local infoText = Instance.new("TextLabel")
+	infoText.Size = UDim2.new(1, 0, 0.2, 0)
+	infoText.Position = UDim2.new(0, 0, 0.55, 0)
+	infoText.BackgroundTransparency = 1
+	infoText.Text = "Wait 5 min – Checking data...\nScript made by AhmadV99"
+	infoText.Font = Enum.Font.GothamBold
+	infoText.TextSize = 22
+	infoText.TextColor3 = Color3.fromRGB(0, 0, 0)
+	infoText.TextWrapped = true
+	infoText.Parent = mainFrame
+
+	local progressBg = Instance.new("Frame")
+	progressBg.Size = UDim2.new(0.8, 0, 0.1, 0)
+	progressBg.Position = UDim2.new(0.1, 0, 0.8, 0)
+	progressBg.BackgroundColor3 = Color3.fromRGB(100, 180, 235)
+	progressBg.BackgroundTransparency = 0.4
+	progressBg.BorderSizePixel = 2
+	progressBg.BorderColor3 = Color3.fromRGB(255, 255, 255)
+	progressBg.Parent = mainFrame
+
+	local progressBar = Instance.new("Frame")
+	progressBar.Size = UDim2.new(0, 0, 1, 0)
+	progressBar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	progressBar.BorderSizePixel = 0
+	progressBar.Parent = progressBg
+
+	-- Fake Loading Progress
+	for i = 1, 100 do
+		task.wait(3)
+		loadingText.Text = "Loading... " .. i .. "%"
+		progressBar.Size = UDim2.new(i/100, 0, 1, 0)
+	end
+
+	mainFrame:Destroy()
+end
+
+-- SEQUENCE: REPEAT TABS AND LOADING SCREEN
+showTab("⚠️ WARNING ⚠️\nDon't abuse the Script — Causing a Ban!", 5)
+showTab("⚠️ WARNING ⚠️\nBeware of Stealer Script!", 5)
+showTab("⚠️ INFO ⚠️\nScript made by AhmadV99", 5)
+showLoadingScreen()
